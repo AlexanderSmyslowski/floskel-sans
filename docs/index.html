@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Floskel Grotesk – Deutsche KI-Floskeln erkennen, ohne JavaScript</title>
+<meta name="description" content="Eine 81 KB kleine Open-Source-Schriftart, die typisch deutsche KI-Floskeln direkt beim Tippen rot unterstreicht – 100 % OpenType, 0 Zeilen JavaScript." />
+<meta property="og:title" content="Floskel Grotesk – Die deutsche Schriftart gegen KI-Slop" />
+<meta property="og:description" content="Unterstreicht 111 typisch deutsche KI-Floskeln direkt beim Tippen rot. 81 KB, offline, 0 Zeilen JavaScript." />
+<meta property="og:image" content="https://alexandersmyslowski.github.io/floskel-grotesk/og-preview.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  @font-face {
+    font-family: "Floskel Grotesk";
+    src: url("FloskelGrotesk-Regular.woff2") format("woff2"),
+         url("FloskelGrotesk-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #F6F5F0;
+    color: #181C24;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    padding: 48px 20px 80px;
+  }
+  .wrap {
+    max-width: 840px;
+    margin: 0 auto;
+  }
+  header {
+    margin-bottom: 36px;
+  }
+  h1 {
+    font-family: "Floskel Grotesk", sans-serif;
+    font-size: clamp(34px, 6vw, 48px);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .lead {
+    color: #4A5568;
+    font-size: 18px;
+    max-width: 640px;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    background: #181C24;
+    color: #FFFFFF;
+  }
+  .btn-secondary {
+    background: #FFFFFF;
+    color: #181C24;
+    border: 1px solid #CFCBC0;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E2DFD7;
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin-bottom: 20px;
+  }
+  .label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4A5568;
+    margin-bottom: 14px;
+  }
+  .fg {
+    font-family: "Floskel Grotesk", sans-serif;
+    font-size: 22px;
+    line-height: 1.75;
+    font-variant-ligatures: contextual common-ligatures;
+    font-feature-settings: "calt" 1, "liga" 1;
+    color: #181C24;
+    outline: none;
+  }
+  .editor {
+    padding: 18px 20px;
+    background: #FAF9F6;
+    border: 1px solid #D6D2C7;
+    border-radius: 8px;
+    min-height: 150px;
+  }
+  .editor:focus {
+    border-color: #2B5EA7;
+    background: #FFFFFF;
+  }
+  .note {
+    font-size: 14px;
+    color: #5A6475;
+    margin-top: 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  details {
+    background: #FFFFFF;
+    border: 1px solid #E2DFD7;
+    border-radius: 12px;
+    padding: 18px 24px;
+    margin-bottom: 20px;
+  }
+  summary {
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: #181C24;
+  }
+  details p {
+    margin-top: 12px;
+    font-size: 15px;
+    color: #4A5568;
+  }
+  footer {
+    margin-top: 36px;
+    font-size: 14px;
+    color: #5A6475;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a {
+    color: #181C24;
+  }
+  @media (max-width: 700px) {
+    body { padding: 28px 16px 60px; }
+    .card { padding: 20px; }
+    .grid { grid-template-columns: 1fr; }
+    .fg { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Floskel Grotesk</h1>
+    <p class="lead">Eine 81 KB kleine Open-Source-Schriftart, die 111 typisch deutsche KI-Floskeln direkt beim Tippen rot unterstreicht – 100 % OpenType, 0 Zeilen JavaScript.</p>
+    <div class="actions">
+      <a class="btn" href="FloskelGrotesk-Regular.ttf" download>Schriftart für Mac &amp; Windows laden (.ttf)</a>
+      <a class="btn btn-secondary" href="FloskelGrotesk-Regular.woff2" download>Webfont laden (.woff2)</a>
+      <a class="btn btn-secondary" href="https://github.com/AlexanderSmyslowski/floskel-grotesk">Quellcode auf GitHub</a>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="label">Direkt ausprobieren (einfach hineinklicken und weitertippen)</div>
+    <div class="fg editor" contenteditable="true" spellcheck="false">In der heutigen Zeit ist ein Sommerfest mehr als nur ein Fest: Tauchen Sie ein in eine kulinarische Reise, die keine Wünsche offen lässt. Unser ganzheitliches Buffetkonzept verbindet nahtlos Genuss und Synergien und hebt Ihren Kartoffelsalat auf das nächste Level.</div>
+    <p class="note">Kein Skript, kein Plugin, keine Cloud – jede rote Wellenlinie entsteht ausschließlich in den OpenType-Regeln der Schriftart.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <div class="label">Nachher: Menschlich (0 Treffer)</div>
+      <div class="fg">Sommerfest, 80 Gäste, Buffet ab 18 Uhr. Bei Regen ziehen wir ins Zelt. Der Kartoffelsalat ist von heute Morgen. Er war noch nie auf einem Level.</div>
+    </section>
+
+    <section class="card">
+      <div class="label">Wortgrenzen &amp; deutsche Endungen</div>
+      <div class="fg">19 % Mehrwertsteuer bleibt sauber – echter Mehrwert wird markiert. Genauso: nahtlos, nahtlose, nahtlosen, maßgeschneiderter Lösungsansatz.</div>
+    </section>
+  </div>
+
+  <details>
+    <summary>Wie funktioniert das ohne JavaScript?</summary>
+    <p>Floskel Grotesk nutzt zwei normale OpenType-Funktionen, die Safari, Chrome, Firefox, Apple Notes, Pages und Figma von Haus aus beherrschen: <strong>GSUB-Kontextregeln (calt)</strong> erkennen ganze Floskeln und deutsche Beugungen samt Wortgrenzen und tauschen die Buchstaben gegen unterstrichene Zwillinge. Eine <strong>COLR/CPAL-Farbtabelle</strong> färbt nur die Wellenlinie rot, während der Text seine normale Farbe behält.</p>
+    <p>Inspiriert von <em>Slop Sans</em>. Abgeleitet unter der freien SIL Open Font License 1.1 aus IBM Plex Sans.</p>
+  </details>
+
+  <footer>
+    <span>Ein Open-Source-Experiment von <a href="https://commcats.de">CommCats</a> · Lizenz: SIL OFL 1.1</span>
+    <span><a href="https://github.com/AlexanderSmyslowski/floskel-grotesk/blob/main/corpus/floskeln.json">Floskel-Liste ansehen &amp; ergänzen</a></span>
+  </footer>
+</div>
+</body>
+</html>
