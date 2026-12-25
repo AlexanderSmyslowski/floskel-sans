@@ -181,6 +181,13 @@
   </div>
 
   <details>
+    <summary>Wie nutzt man Floskel Grotesk am besten im Alltag?</summary>
+    <p><strong>1. Beim Gegenlesen kurz umschalten:</strong> Schriftart installieren und beim Prüfen von Angeboten, E-Mails oder LinkedIn-Beiträgen in Apple Notes, Pages, Word oder Figma kurz auf Floskel Grotesk wechseln. Alles Rote umschreiben, danach zurück zur normalen Schrift.</p>
+    <p><strong>2. Als Verbotsliste für KI-Agenten:</strong> Die offene Datei <a href="https://github.com/AlexanderSmyslowski/floskel-grotesk/blob/main/corpus/floskeln.json">floskeln.json</a> lässt sich direkt in eigene KI-Regeln oder Prompts einbinden, damit Entwürfe von vornherein sauber bleiben.</p>
+    <p><strong>3. Als Prüf-Schalter in eigenen Web-Apps:</strong> Ein schlichter Umschalter an Textfeldern wechselt per CSS die Schrift auf 81 KB Floskel Grotesk – komplett offline, ohne KI-Kosten und ohne Datenabfluss.</p>
+  </details>
+
+  <details>
     <summary>Wie funktioniert das ohne JavaScript?</summary>
     <p>Floskel Grotesk nutzt zwei normale OpenType-Funktionen, die Safari, Chrome, Firefox, Apple Notes, Pages und Figma von Haus aus beherrschen: <strong>GSUB-Kontextregeln (calt)</strong> erkennen ganze Floskeln und deutsche Beugungen samt Wortgrenzen und tauschen die Buchstaben gegen unterstrichene Zwillinge. Eine <strong>COLR/CPAL-Farbtabelle</strong> färbt nur die Wellenlinie rot, während der Text seine normale Farbe behält.</p>
     <p>Inspiriert von <em>Slop Sans</em>. Abgeleitet unter der freien SIL Open Font License 1.1 aus IBM Plex Sans.</p>
