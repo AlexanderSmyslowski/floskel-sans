@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Floskel Grotesk – OpenType Font Builder
+Floskel Sans – OpenType Font Builder
 
 Erzeugt aus einer freien SIL-OFL-Grundschrift (IBMPlexSans-Regular.ttf)
-die Schriftart „Floskel Grotesk“, die typisch deutsche KI-Floskeln ganz ohne
+die Schriftart „Floskel Sans“, die typisch deutsche KI-Floskeln ganz ohne
 JavaScript ueber OpenType-Regeln (GSUB calt + COLR/CPAL v0) rot wellenfoermig
 unterstreicht.
 
@@ -28,8 +28,8 @@ BASE_TTF = os.path.join(CACHE_DIR, "IBMPlexSans-Regular.ttf")
 BASE_URL = "https://github.com/IBM/plex/raw/master/packages/plex-sans/fonts/complete/ttf/IBMPlexSans-Regular.ttf"
 
 OUT_DIR = os.path.join(ROOT, "docs")
-OUT_TTF = os.path.join(OUT_DIR, "FloskelGrotesk-Regular.ttf")
-OUT_WOFF2 = os.path.join(OUT_DIR, "FloskelGrotesk-Regular.woff2")
+OUT_TTF = os.path.join(OUT_DIR, "FloskelSans-Regular.ttf")
+OUT_WOFF2 = os.path.join(OUT_DIR, "FloskelSans-Regular.woff2")
 
 
 def ensure_base_font():
@@ -86,16 +86,16 @@ def make_composite(base_glyph: str, wave_glyph: str) -> Glyph:
 
 
 def rename_font(font: TTFont):
-    """Benennt die Schrift SIL-OFL-konform in 'Floskel Grotesk' um (ohne 'Plex')."""
+    """Benennt die Schrift SIL-OFL-konform in 'Floskel Sans' um (ohne 'Plex')."""
     name_table = font["name"]
     new_names = {
-        1: "Floskel Grotesk",
+        1: "Floskel Sans",
         2: "Regular",
-        3: "FloskelGrotesk-Regular-1.0",
-        4: "Floskel Grotesk Regular",
+        3: "FloskelSans-Regular-1.0",
+        4: "Floskel Sans Regular",
         5: "Version 1.000",
-        6: "FloskelGrotesk-Regular",
-        16: "Floskel Grotesk",
+        6: "FloskelSans-Regular",
+        16: "Floskel Sans",
         17: "Regular",
     }
     for rec in name_table.names:
@@ -103,8 +103,8 @@ def rename_font(font: TTFont):
             rec.string = new_names[rec.nameID]
         elif rec.nameID == 0:
             orig = rec.toUnicode()
-            if "Floskel Grotesk" not in orig:
-                rec.string = f"Copyright 2026 CommCats / Alexander Smyslowski (Floskel Grotesk, derived under SIL OFL 1.1 from: {orig})"
+            if "Floskel Sans" not in orig:
+                rec.string = f"Copyright 2026 CommCats / Alexander Smyslowski (Floskel Sans, derived under SIL OFL 1.1 from: {orig})"
 
 
 def char_to_glyph(cmap: dict, ch: str) -> str | None:
@@ -314,7 +314,7 @@ def main():
     font.flavor = "woff2"
     font.save(OUT_WOFF2)
 
-    print(f"OK Floskel Grotesk gebaut ({len(phrases)} Phrasen, {len(stems)} Staemme)")
+    print(f"OK Floskel Sans gebaut ({len(phrases)} Phrasen, {len(stems)} Staemme)")
     print(f"  TTF   : {OUT_TTF} ({os.path.getsize(OUT_TTF) / 1024:.1f} KB)")
     print(f"  WOFF2 : {OUT_WOFF2} ({os.path.getsize(OUT_WOFF2) / 1024:.1f} KB)")
 

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, height=720" />
+<title>Floskel Sans – Launch Video</title>
+<style>
+  @font-face {
+    font-family: "Floskel Sans";
+    src: url("../docs/FloskelSans-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #F6F5F0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* BEAT 1: BOLD HOOK */
+  #s1 {
+    background: #F6F5F0;
+    display: flex;
+    align-items: center;
+    padding-left: 148px;
+  }
+  .hook-lines {
+    font-size: 82px;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    color: #14171F;
+  }
+  .hook-line {
+    display: block;
+    position: relative;
+  }
+  .kw-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  #hook-wave-svg {
+    position: absolute;
+    left: -4px;
+    bottom: -14px;
+    width: calc(100% + 8px);
+    height: 22px;
+    overflow: visible;
+  }
+
+  /* BEAT 2: RED WAVE WIPE */
+  #s2 {
+    background: #DC2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #s2-text {
+    position: relative;
+    z-index: 2;
+    color: #FFFFFF;
+    font-size: 86px;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+
+  /* BEAT 3: FONT PICKER EDITOR */
+  #s3 {
+    background: #111318;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ed-win {
+    width: 1080px;
+    height: 550px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 46px 58px;
+    position: relative;
+    box-shadow: 0 32px 90px rgba(0,0,0,0.45);
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 52px;
+    position: relative;
+  }
+  .font-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 270px;
+    padding: 13px 20px;
+    background: #F4F4F6;
+    border: 1px solid #E2E4E9;
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: 500;
+    color: #181C24;
+  }
+  .font-btn .aa {
+    color: #64748B;
+    margin-right: 10px;
+  }
+  .dropdown {
+    position: absolute;
+    top: 66px;
+    left: 0;
+    width: 310px;
+    background: #FFFFFF;
+    border: 1px solid #E2E4E9;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 20px 55px rgba(17,19,24,0.18);
+    z-index: 10;
+    transform-origin: top left;
+  }
+  .dd-item {
+    padding: 13px 16px;
+    border-radius: 9px;
+    font-size: 25px;
+    color: #181C24;
+  }
+  .dd-item.active {
+    background: #EFF4FF;
+    color: #1D4ED8;
+    font-weight: 600;
+  }
+  .dd-item.serif { font-family: Georgia, "Times New Roman", serif; }
+  .ed-body {
+    font-size: 36px;
+    line-height: 1.68;
+    color: #14171F;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .ed-body.floskel {
+    font-family: "Floskel Sans", sans-serif;
+    font-variant-ligatures: contextual common-ligatures;
+    font-feature-settings: "calt" 1, "liga" 1;
+  }
+  .ed-body.selected span {
+    background: #CFE2FF;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 4px 2px;
+  }
+  #cursor-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 44px;
+    height: 44px;
+    z-index: 30;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.22));
+  }
+
+  /* BEAT 4: LIVE TYPING WORD-BOUNDARY FLEX */
+  #s4 {
+    background: #F6F5F0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .type-stage {
+    font-family: "Floskel Sans", sans-serif;
+    font-size: 76px;
+    line-height: 1.45;
+    color: #14171F;
+    font-variant-ligatures: contextual common-ligatures;
+    font-feature-settings: "calt" 1, "liga" 1;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+  }
+  .caret {
+    display: inline-block;
+    width: 4px;
+    height: 76px;
+    background: #14171F;
+    margin-left: 4px;
+    border-radius: 2px;
+  }
+  .status-pill {
+    margin-top: 34px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .pill-ok {
+    background: #E6F4EA;
+    color: #166534;
+    border: 1px solid #BBF7D0;
+  }
+  .pill-hit {
+    background: #FEE2E2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+  }
+
+  /* BEAT 5: HONEST SPECS */
+  #s5 {
+    background: #F6F5F0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .specs-title {
+    font-size: 30px;
+    font-weight: 500;
+    color: #5A6475;
+    margin-bottom: 44px;
+    letter-spacing: -0.01em;
+  }
+  .specs-row {
+    display: flex;
+    gap: 88px;
+    align-items: baseline;
+  }
+  .spec-item { text-align: center; }
+  .spec-num {
+    font-size: 92px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #14171F;
+    line-height: 1.0;
+  }
+  .spec-num.accent { color: #DC2626; }
+  .spec-lbl {
+    font-size: 24px;
+    color: #4A5568;
+    margin-top: 12px;
+    font-weight: 500;
+  }
+  .specs-foot {
+    margin-top: 52px;
+    font-size: 24px;
+    color: #5A6475;
+  }
+
+  /* BEAT 6: ICONIC DARK OUTRO */
+  #s6 {
+    background: #111318;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .outro-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .outro-title {
+    font-family: "Floskel Sans", sans-serif;
+    font-size: 118px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    line-height: 1.05;
+  }
+  .outro-url {
+    margin-top: 24px;
+    font-size: 32px;
+    font-weight: 500;
+    color: #E2E8F0;
+    letter-spacing: -0.01em;
+  }
+  .outro-sub {
+    margin-top: 16px;
+    font-size: 20px;
+    color: #94A3B8;
+  }
+
+  .ribbons-svg {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    pointer-events: none;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+  <!-- BEAT 1: HOOK -->
+  <div id="s1" class="scene">
+    <div class="hook-lines">
+      <span class="hook-line" id="h1">Eine Schriftart,</span>
+      <span class="hook-line" id="h2">die deutsche <span class="kw-wrap">KI-Floskeln<svg id="hook-wave-svg" viewBox="0 0 420 22"><path id="hook-wave-path" d="" fill="none" stroke="#DC2626" stroke-width="6.5" stroke-linecap="round"/></svg></span></span>
+      <span class="hook-line" id="h3">beim Tippen entlarvt.</span>
+    </div>
+  </div>
+
+  <!-- BEAT 2: RED WAVE TRANSITION -->
+  <div id="s2" class="scene">
+    <svg class="ribbons-svg" id="s2-rib" viewBox="0 0 1280 720"></svg>
+    <div id="s2-text">0 Zeilen JavaScript.</div>
+  </div>
+
+  <!-- BEAT 3: FONT PICKER DEMO -->
+  <div id="s3" class="scene">
+    <div class="ed-win" id="ed-win">
+      <div class="toolbar">
+        <div class="font-btn">
+          <span><span class="aa">Aa</span><span id="font-label">Arial</span></span>
+          <span style="color:#64748B;font-size:18px;">▾</span>
+        </div>
+        <div class="dropdown" id="dropdown">
+          <div class="dd-item" id="dd-arial">Arial</div>
+          <div class="dd-item" id="dd-floskel">Floskel Sans</div>
+          <div class="dd-item serif" id="dd-times">Times New Roman</div>
+        </div>
+      </div>
+      <div class="ed-body selected" id="ed-body">
+        <span>In der heutigen Zeit verbindet unser ganzheitliches Konzept nahtlos Genuss und Synergien – und hebt Ihren Kartoffelsalat auf das nächste Level.</span>
+      </div>
+      <svg id="cursor-svg" viewBox="0 0 36 36">
+        <path d="M 6 3 L 6 29 L 13 22 L 19 33 L 23 31 L 17 20 L 27 20 Z" fill="#111318" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- BEAT 4: LIVE WORD-BOUNDARY TYPING -->
+  <div id="s4" class="scene">
+    <div class="type-stage">
+      <span id="live-text"></span><span class="caret" id="live-caret"></span>
+    </div>
+    <div class="status-pill pill-ok" id="live-pill" style="opacity:0">Wortgrenze erkannt · bleibt sauber</div>
+  </div>
+
+  <!-- BEAT 5: HONEST SPECS -->
+  <div id="s5" class="scene">
+    <div class="specs-title">Komplett lokal in einer einzigen Schriftdatei</div>
+    <div class="specs-row">
+      <div class="spec-item" id="sp1">
+        <div class="spec-num">81 KB</div>
+        <div class="spec-lbl">Webfont (.woff2)</div>
+      </div>
+      <div class="spec-item" id="sp2">
+        <div class="spec-num accent">111</div>
+        <div class="spec-lbl">deutsche KI-Floskeln</div>
+      </div>
+      <div class="spec-item" id="sp3">
+        <div class="spec-num">0</div>
+        <div class="spec-lbl">Zeilen JavaScript</div>
+      </div>
+    </div>
+    <div class="specs-foot" id="sp-foot">Läuft offline in Safari, Chrome, Apple Notes, Pages &amp; Figma.</div>
+  </div>
+
+  <!-- BEAT 6: OUTRO -->
+  <div id="s6" class="scene">
+    <svg class="ribbons-svg" id="s6-rib" viewBox="0 0 1280 720"></svg>
+    <div class="outro-content" id="outro-content">
+      <div class="outro-title">Floskel Sans</div>
+      <div class="outro-url">alexandersmyslowski.github.io/floskel-sans</div>
+      <div class="outro-sub">Open Source (SIL OFL) · CommCats</div>
+    </div>
+  </div>
+
+<script>
+const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOut = x => { const t = clamp(x); return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2; };
+
+// Prebuild wavy SVG path for Beat 1
+(function initHookWave(){
+  let d = "";
+  for (let x = 0; x <= 420; x += 6) {
+    const y = 11 + 5.5 * Math.sin(x * 0.17);
+    d += (x === 0 ? "M " : " L ") + x + " " + y.toFixed(2);
+  }
+  const p = document.getElementById("hook-wave-path");
+  p.setAttribute("d", d);
+  p.setAttribute("stroke-dasharray", "520");
+  p.setAttribute("stroke-dashoffset", "520");
+})();
+
+// Prebuild parallel kinetic sine ribbons (inspired by Slop Sans)
+function buildRibbons(svgId, strokeColor) {
+  const svg = document.getElementById(svgId);
+  const paths = [];
+  for (let side = 0; side < 2; side++) {
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("fill", "none");
+      p.setAttribute("stroke", strokeColor);
+      p.setAttribute("stroke-width", "2.1");
+      p.setAttribute("stroke-opacity", (0.35 + (i / 16) * 0.55).toFixed(2));
+      svg.appendChild(p);
+      paths.push({ el: p, side, i });
+    }
+  }
+  return paths;
+}
+const s2Ribs = buildRibbons("s2-rib", "#111318");
+const s6Ribs = buildRibbons("s6-rib", "#DC2626");
+
+function updateRibbons(ribs, phase) {
+  for (const r of ribs) {
+    let d = "";
+    const baseY = r.side === 0 ? (18 + r.i * 7.5) : (702 - r.i * 7.5);
+    const amp = 34 + r.i * 1.4;
+    const freq = 0.0052;
+    const shift = phase + r.i * 0.09 + (r.side === 1 ? 1.8 : 0);
+    for (let x = -20; x <= 1300; x += 40) {
+      const y = baseY + amp * Math.sin(x * freq + shift);
+      d += (x === -20 ? "M " : " L ") + x + " " + y.toFixed(1);
+    }
+    r.el.setAttribute("d", d);
+  }
+}
+
+// Typing schedule for Beat 4 (starts at t=11.2s)
+// Type "19 % Mehrwertsteuer" cleanly, hold 1.1s, backspace "steuer" -> "19 % Mehrwert" turns RED!
+const FULL_STR = "19 % Mehrwertsteuer";
+const TYPE_START = 11.45;
+const CHAR_DT = 0.085; // 19 chars -> ends at 13.065s
+const HOLD_END = 14.15;
+const DEL_DT = 0.095;  // 6 deletes ("steuer") -> ends at 14.72s
+
+window.renderAt = function(t) {
+  // Show only active scene
+  const scenes = [
+    ["s1", 0.0, 3.2],
+    ["s2", 3.2, 4.6],
+    ["s3", 4.6, 11.2],
+    ["s4", 11.2, 16.2],
+    ["s5", 16.2, 19.0],
+    ["s6", 19.0, 22.8],
+  ];
+  for (const [id, a, b] of scenes) {
+    const el = document.getElementById(id);
+    el.style.opacity = (t >= a && t < b) || (id === "s6" && t >= a) ? "1" : "0";
+  }
+
+  // BEAT 1 (0.0 - 3.2s)
+  if (t < 3.2) {
+    const p1 = easeOut((t - 0.10) / 0.38);
+    const p2 = easeOut((t - 0.55) / 0.38);
+    const p3 = easeOut((t - 1.00) / 0.38);
+    document.getElementById("h1").style.opacity = p1;
+    document.getElementById("h1").style.transform = `translateY(${lerp(24, 0, p1)}px)`;
+    document.getElementById("h2").style.opacity = p2;
+    document.getElementById("h2").style.transform = `translateY(${lerp(24, 0, p2)}px)`;
+    document.getElementById("h3").style.opacity = p3;
+    document.getElementById("h3").style.transform = `translateY(${lerp(24, 0, p3)}px)`;
+    const wp = easeOut((t - 1.45) / 0.55);
+    document.getElementById("hook-wave-path").setAttribute("stroke-dashoffset", (520 * (1 - wp)).toFixed(1));
+  }
+
+  // BEAT 2 (3.2 - 4.6s)
+  if (t >= 3.2 && t < 4.6) {
+    const lt = t - 3.2;
+    updateRibbons(s2Ribs, lt * 2.6);
+    const p = easeOut(lt / 0.28);
+    const el = document.getElementById("s2-text");
+    el.style.opacity = p;
+    el.style.transform = `scale(${lerp(0.92, 1.0, p)})`;
+  }
+
+  // BEAT 3 (4.6 - 11.2s) – Font Picker Click -> Instant Red Underlines
+  if (t >= 4.6 && t < 11.2) {
+    const lt = t - 4.6; // 0..6.6s
+    const winP = easeOut(lt / 0.4);
+    document.getElementById("ed-win").style.transform = `scale(${lerp(0.95, 1.0, winP)})`;
+
+    const dd = document.getElementById("dropdown");
+    const cur = document.getElementById("cursor-svg");
+    const body = document.getElementById("ed-body");
+    const lbl = document.getElementById("font-label");
+    const ddFloskel = document.getElementById("dd-floskel");
+
+    // 0.0-0.9s: cursor glides to font button
+    // 0.9-2.8s: dropdown open, cursor glides onto "Floskel Sans"
+    // 2.8s: CLICK! Dropdown closes, font switches to Floskel Sans, selection clears -> 5 RED WAVES!
+    const clickT = 2.85;
+    if (lt < 0.75) {
+      dd.style.opacity = "0";
+      dd.style.transform = "scale(0.94)";
+      const p = easeInOut(lt / 0.75);
+      cur.style.transform = `translate(${lerp(620, 210, p)}px, ${lerp(360, 74, p)}px)`;
+      cur.style.opacity = "1";
+      body.className = "ed-body selected";
+      lbl.textContent = "Arial";
+      ddFloskel.classList.remove("active");
+    } else if (lt < clickT) {
+      const openP = easeOut((lt - 0.75) / 0.25);
+      dd.style.opacity = openP;
+      dd.style.transform = `scale(${lerp(0.95, 1.0, openP)})`;
+      const moveP = easeInOut((lt - 1.15) / 1.15);
+      const cx = lerp(210, 235, moveP);
+      const cy = lerp(74, 206, moveP);
+      const clickScale = lt > clickT - 0.14 ? 0.86 : 1.0;
+      cur.style.transform = `translate(${cx}px, ${cy}px) scale(${clickScale})`;
+      cur.style.opacity = "1";
+      ddFloskel.classList.toggle("active", moveP > 0.65);
+      body.className = "ed-body selected";
+      lbl.textContent = "Arial";
+    } else {
+      dd.style.opacity = "0";
+      const outP = easeOut((lt - clickT) / 0.5);
+      cur.style.transform = `translate(${lerp(235, 920, outP)}px, ${lerp(206, 460, outP)}px)`;
+      cur.style.opacity = String(1 - outP);
+      body.className = "ed-body floskel";
+      lbl.textContent = "Floskel Sans";
+    }
+  }
+
+  // BEAT 4 (11.2 - 16.2s) – Live Typing "19 % Mehrwertsteuer" -> Backspace -> "19 % Mehrwert" turns RED!
+  if (t >= 11.2 && t < 16.2) {
+    let txt = "";
+    if (t < TYPE_START) {
+      txt = "";
+    } else if (t < HOLD_END) {
+      const n = Math.min(FULL_STR.length, Math.floor((t - TYPE_START) / CHAR_DT) + 1);
+      txt = FULL_STR.slice(0, n);
+    } else {
+      const del = Math.min(6, Math.floor((t - HOLD_END) / DEL_DT) + 1);
+      txt = FULL_STR.slice(0, FULL_STR.length - del);
+    }
+    document.getElementById("live-text").textContent = txt;
+
+    // Blink caret subtly when idle
+    const caret = document.getElementById("live-caret");
+    const blink = Math.floor(t * 2.2) % 2 === 0;
+    const activeTyping = (t >= TYPE_START && t <= TYPE_START + FULL_STR.length * CHAR_DT) || (t >= HOLD_END && t <= HOLD_END + 6 * DEL_DT);
+    caret.style.opacity = (activeTyping || blink) ? "1" : "0.15";
+
+    const pill = document.getElementById("live-pill");
+    if (txt === FULL_STR && t >= TYPE_START + FULL_STR.length * CHAR_DT + 0.12) {
+      const p = easeOut((t - (TYPE_START + FULL_STR.length * CHAR_DT + 0.12)) / 0.25);
+      pill.className = "status-pill pill-ok";
+      pill.textContent = "Wortgrenze erkannt · bleibt sauber";
+      pill.style.opacity = p;
+      pill.style.transform = `translateY(${lerp(12, 0, p)}px)`;
+    } else if (txt === "19 % Mehrwert") {
+      const hitT = HOLD_END + 5 * DEL_DT;
+      const p = easeOut((t - hitT) / 0.22);
+      pill.className = "status-pill pill-hit";
+      pill.textContent = "KI-Floskel erkannt · 100 % OpenType";
+      pill.style.opacity = p;
+      pill.style.transform = `translateY(${lerp(12, 0, p)}px)`;
+    } else {
+      pill.style.opacity = "0";
+    }
+  }
+
+  // BEAT 5 (16.2 - 19.0s) – Honest Specs
+  if (t >= 16.2 && t < 19.0) {
+    const lt = t - 16.2;
+    const p1 = easeOut(lt / 0.35);
+    const p2 = easeOut((lt - 0.20) / 0.35);
+    const p3 = easeOut((lt - 0.40) / 0.35);
+    const pf = easeOut((lt - 0.65) / 0.35);
+    for (const [id, p] of [["sp1", p1], ["sp2", p2], ["sp3", p3], ["sp-foot", pf]]) {
+      const el = document.getElementById(id);
+      el.style.opacity = p;
+      el.style.transform = `translateY(${lerp(20, 0, p)}px)`;
+    }
+  }
+
+  // BEAT 6 (19.0 - 22.8s) – Iconic Dark Outro
+  if (t >= 19.0) {
+    const lt = t - 19.0;
+    updateRibbons(s6Ribs, lt * 1.4);
+    const p = easeOut(lt / 0.45);
+    const el = document.getElementById("outro-content");
+    el.style.opacity = p;
+    el.style.transform = `scale(${lerp(0.94, 1.0, p)})`;
+  }
+};
+</script>
+</body>
+</html>

@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Floskel Grotesk – Deutsche KI-Floskeln erkennen, ohne JavaScript</title>
+<title>Floskel Sans – Deutsche KI-Floskeln erkennen, ohne JavaScript</title>
 <meta name="description" content="Eine 81 KB kleine Open-Source-Schriftart, die typisch deutsche KI-Floskeln direkt beim Tippen rot unterstreicht – 100 % OpenType, 0 Zeilen JavaScript." />
-<meta property="og:title" content="Floskel Grotesk – Die deutsche Schriftart gegen KI-Slop" />
+<meta property="og:title" content="Floskel Sans – Die deutsche Schriftart gegen KI-Slop" />
 <meta property="og:description" content="Unterstreicht 111 typisch deutsche KI-Floskeln direkt beim Tippen rot. 81 KB, offline, 0 Zeilen JavaScript." />
-<meta property="og:image" content="https://alexandersmyslowski.github.io/floskel-grotesk/og-preview.png" />
+<meta property="og:image" content="https://alexandersmyslowski.github.io/floskel-sans/og-preview.png" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>
   @font-face {
-    font-family: "Floskel Grotesk";
-    src: url("FloskelGrotesk-Regular.woff2") format("woff2"),
-         url("FloskelGrotesk-Regular.ttf") format("truetype");
+    font-family: "Floskel Sans";
+    src: url("FloskelSans-Regular.woff2") format("woff2"),
+         url("FloskelSans-Regular.ttf") format("truetype");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -36,7 +36,7 @@
     margin-bottom: 36px;
   }
   h1 {
-    font-family: "Floskel Grotesk", sans-serif;
+    font-family: "Floskel Sans", sans-serif;
     font-size: clamp(34px, 6vw, 48px);
     font-weight: 400;
     letter-spacing: -0.025em;
@@ -83,7 +83,7 @@
     margin-bottom: 14px;
   }
   .fg {
-    font-family: "Floskel Grotesk", sans-serif;
+    font-family: "Floskel Sans", sans-serif;
     font-size: 22px;
     line-height: 1.75;
     font-variant-ligatures: contextual common-ligatures;
@@ -153,12 +153,12 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Floskel Grotesk</h1>
+    <h1>Floskel Sans</h1>
     <p class="lead">Eine 81 KB kleine Open-Source-Schriftart, die 111 typisch deutsche KI-Floskeln direkt beim Tippen rot unterstreicht – 100 % OpenType, 0 Zeilen JavaScript.</p>
     <div class="actions">
-      <a class="btn" href="FloskelGrotesk-Regular.ttf" download>Schriftart für Mac &amp; Windows laden (.ttf)</a>
-      <a class="btn btn-secondary" href="FloskelGrotesk-Regular.woff2" download>Webfont laden (.woff2)</a>
-      <a class="btn btn-secondary" href="https://github.com/AlexanderSmyslowski/floskel-grotesk">Quellcode auf GitHub</a>
+      <a class="btn" href="FloskelSans-Regular.ttf" download>Schriftart für Mac &amp; Windows laden (.ttf)</a>
+      <a class="btn btn-secondary" href="FloskelSans-Regular.woff2" download>Webfont laden (.woff2)</a>
+      <a class="btn btn-secondary" href="https://github.com/AlexanderSmyslowski/floskel-sans">Quellcode auf GitHub</a>
     </div>
   </header>
 
@@ -181,21 +181,21 @@
   </div>
 
   <details>
-    <summary>Wie nutzt man Floskel Grotesk am besten im Alltag?</summary>
-    <p><strong>1. Beim Gegenlesen kurz umschalten:</strong> Schriftart installieren und beim Prüfen von Angeboten, E-Mails oder LinkedIn-Beiträgen in Apple Notes, Pages, Word oder Figma kurz auf Floskel Grotesk wechseln. Alles Rote umschreiben, danach zurück zur normalen Schrift.</p>
-    <p><strong>2. Als Verbotsliste für KI-Agenten:</strong> Die offene Datei <a href="https://github.com/AlexanderSmyslowski/floskel-grotesk/blob/main/corpus/floskeln.json">floskeln.json</a> lässt sich direkt in eigene KI-Regeln oder Prompts einbinden, damit Entwürfe von vornherein sauber bleiben.</p>
-    <p><strong>3. Als Prüf-Schalter in eigenen Web-Apps:</strong> Ein schlichter Umschalter an Textfeldern wechselt per CSS die Schrift auf 81 KB Floskel Grotesk – komplett offline, ohne KI-Kosten und ohne Datenabfluss.</p>
+    <summary>Wie nutzt man Floskel Sans am besten im Alltag?</summary>
+    <p><strong>1. Beim Gegenlesen kurz umschalten:</strong> Schriftart installieren und beim Prüfen von Angeboten, E-Mails oder LinkedIn-Beiträgen in Apple Notes, Pages, Word oder Figma kurz auf Floskel Sans wechseln. Alles Rote umschreiben, danach zurück zur normalen Schrift.</p>
+    <p><strong>2. Als Verbotsliste für KI-Agenten:</strong> Die offene Datei <a href="https://github.com/AlexanderSmyslowski/floskel-sans/blob/main/corpus/floskeln.json">floskeln.json</a> lässt sich direkt in eigene KI-Regeln oder Prompts einbinden, damit Entwürfe von vornherein sauber bleiben.</p>
+    <p><strong>3. Als Prüf-Schalter in eigenen Web-Apps:</strong> Ein schlichter Umschalter an Textfeldern wechselt per CSS die Schrift auf 81 KB Floskel Sans – komplett offline, ohne KI-Kosten und ohne Datenabfluss.</p>
   </details>
 
   <details>
     <summary>Wie funktioniert das ohne JavaScript?</summary>
-    <p>Floskel Grotesk nutzt zwei normale OpenType-Funktionen, die Safari, Chrome, Firefox, Apple Notes, Pages und Figma von Haus aus beherrschen: <strong>GSUB-Kontextregeln (calt)</strong> erkennen ganze Floskeln und deutsche Beugungen samt Wortgrenzen und tauschen die Buchstaben gegen unterstrichene Zwillinge. Eine <strong>COLR/CPAL-Farbtabelle</strong> färbt nur die Wellenlinie rot, während der Text seine normale Farbe behält.</p>
+    <p>Floskel Sans nutzt zwei normale OpenType-Funktionen, die Safari, Chrome, Firefox, Apple Notes, Pages und Figma von Haus aus beherrschen: <strong>GSUB-Kontextregeln (calt)</strong> erkennen ganze Floskeln und deutsche Beugungen samt Wortgrenzen und tauschen die Buchstaben gegen unterstrichene Zwillinge. Eine <strong>COLR/CPAL-Farbtabelle</strong> färbt nur die Wellenlinie rot, während der Text seine normale Farbe behält.</p>
     <p>Inspiriert von <em>Slop Sans</em>. Abgeleitet unter der freien SIL Open Font License 1.1 aus IBM Plex Sans.</p>
   </details>
 
   <footer>
     <span>Ein Open-Source-Experiment von <a href="https://commcats.de">CommCats</a> · Lizenz: SIL OFL 1.1</span>
-    <span><a href="https://github.com/AlexanderSmyslowski/floskel-grotesk/blob/main/corpus/floskeln.json">Floskel-Liste ansehen &amp; ergänzen</a></span>
+    <span><a href="https://github.com/AlexanderSmyslowski/floskel-sans/blob/main/corpus/floskeln.json">Floskel-Liste ansehen &amp; ergänzen</a></span>
   </footer>
 </div>
 </body>
